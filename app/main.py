@@ -167,6 +167,8 @@ def send_twilio_message(contact_list_dict, error=None, error_message=False) -> t
     failed_messages = []
 
     if error_message:
+        if MASTER_ALERT_NUM is None:
+            raise TypeError("MASTER_ALERT_NUM is not set")
         message = client.messages \
                     .create(
                         body=error,
